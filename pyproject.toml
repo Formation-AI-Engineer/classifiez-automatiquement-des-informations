@@ -1,0 +1,28 @@
+[project]
+name = "identifiez-les-causes-d-attrition-esn"
+version = "0.1.0"
+description = "Identification des causes d'attrition au sein de l'ESN TechNova Partners"
+readme = "README.md"
+requires-python = ">=3.10"
+
+dependencies = [
+    "requests>=2.32.0",
+    "matplotlib>=3.8.0",
+    "numpy>=1.26.0",
+    "python-dotenv>=1.0.0",
+    "jupyter>=1.0.0",
+    "ipykernel>=6.0.0",
+    "ipywidgets>=8.0.0",
+    "pandas>=2.0.0",
+    "scikit-learn>=1.4.0",
+    "seaborn>=0.13.0",
+    "shap>=0.49.1",
+    "imbalanced-learn>=0.12.0",
+    "xgboost>=2.0.0",
+    "catboost>=1.2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "mlflow>=2.0.0",
+]
