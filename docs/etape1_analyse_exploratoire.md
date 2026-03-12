@@ -15,12 +15,12 @@ Explorer, comprendre et nettoyer les 3 fichiers de données. Créer un DataFrame
 ## Tâches
 
 ### 1.1 Chargement et inspection des fichiers
-- [ ] Charger les 3 CSV avec `pandas.read_csv()`
-- [ ] Vérifier les dimensions de chaque fichier (`.shape`)
-- [ ] Inspecter les premières lignes (`.head()`)
-- [ ] Vérifier les types de données (`.dtypes` / `.info()`)
-- [ ] Identifier les valeurs manquantes (`.isnull().sum()`)
-- [ ] Identifier les doublons (`.duplicated().sum()`)
+- [x] Charger les 3 CSV avec `pandas.read_csv()`
+- [x] Vérifier les dimensions de chaque fichier (`.shape`)
+- [x] Inspecter les premières lignes (`.head()`)
+- [x] Vérifier les types de données (`.dtypes` / `.info()`)
+- [x] Identifier les valeurs manquantes (`.isnull().sum()`)
+- [x] Identifier les doublons (`.duplicated().sum()`)
 
 ### 1.2 Compréhension des colonnes
 - [ ] Documenter chaque colonne (libellé, type quanti/quali, modalités)

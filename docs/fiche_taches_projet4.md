@@ -4,7 +4,7 @@
 
 | Livrable | Statut |
 |----------|--------|
-| `pyproject.toml` + environnement virtuel | [ ] |
+| `pyproject.toml` + environnement virtuel | [x] |
 | Notebook EDA (étape 1) | [ ] |
 | Notebook préparation données (étape 2) | [ ] |
 | Notebook modélisation baseline (étape 3) | [ ] |
@@ -19,11 +19,11 @@
 - [x] `pyproject.toml` configuré
 - [x] Structure de dossiers créée
 - [x] `.gitignore` configuré
-- [ ] `uv sync` exécuté
-- [ ] Premier commit
+- [x] `uv sync` exécuté
+- [x] Premier commit
 
 ### Étape 1 — Analyse exploratoire
-- [ ] Chargement et inspection des 3 fichiers
+- [x] Chargement et inspection des 3 fichiers
 - [ ] Compréhension et documentation des colonnes
 - [ ] Nettoyage des données (formats, types, clés de jointure)
 - [ ] Jointure des 3 fichiers → DataFrame central
