@@ -9,84 +9,68 @@ Explorer, comprendre et nettoyer les 3 fichiers de données. Créer un DataFrame
 
 ## Résultats attendus
 - Un DataFrame central issu de la jointure des 3 fichiers
-- Des statistiques descriptives sur chaque fichier et le fichier central
+- Des statistiques descriptives sur le fichier central
 - Des graphiques mettant en évidence les différences entre les deux groupes d'employés
 
 ## Tâches
 
-### 1.1 Chargement et inspection des fichiers
+### 1.1 Inspection des fichiers
 - [x] Charger les 3 CSV avec `pandas.read_csv()`
 - [x] Vérifier les dimensions de chaque fichier (`.shape`)
 - [x] Inspecter les premières lignes (`.head()`)
 - [x] Vérifier les types de données (`.dtypes` / `.info()`)
+- [x] Statistiques descriptives par fichier (`.describe()`, `.describe(include=['object'])`, `.value_counts()`)
 - [x] Identifier les valeurs manquantes (`.isnull().sum()`)
 - [x] Identifier les doublons (`.duplicated().sum()`)
-
-### 1.2 Compréhension des colonnes
-- [ ] Documenter chaque colonne (libellé, type quanti/quali, modalités)
-- [ ] Identifier les colonnes quantitatives vs qualitatives
-- [ ] Identifier les colonnes ordinales (notes de satisfaction 1-4, niveau éducation 1-5, niveau hiérarchique 1-5)
-- [ ] Repérer les colonnes nécessitant un nettoyage :
+- [x] Documenter chaque colonne (libellé, type catégorielle/numérique, modalités)
+- [x] Identifier les colonnes numériques vs catégorielles
+- [x] Identifier les colonnes ordinales (notes de satisfaction 1-4, niveau éducation 1-5, niveau hiérarchique 1-5)
+- [x] Identifier les colonnes constantes (aucun pouvoir discriminant)
+- [x] Repérer les colonnes nécessitant un nettoyage :
   - `augementation_salaire_precedente` : format "XX %" → convertir en float
   - `eval_number` : format "E_X" → extraire l'identifiant numérique
-  - `code_sondage` : format "000X" → extraire l'identifiant numérique
-  - `heure_supplementaires` : Oui/Non → encoder
-  - `a_quitte_l_entreprise` : Oui/Non → encoder
-  - `ayant_enfants` : Y/N → encoder
+  - `code_sondage` → renommer en `id_employee`
 
-### 1.3 Nettoyage des données
-- [ ] Nettoyer `augementation_salaire_precedente` : retirer " %" et convertir en float
-- [ ] Normaliser les clés de jointure :
+### 1.2 Nettoyage des données
+- [x] Nettoyer `augementation_salaire_precedente` : retirer " %" et convertir en float
+- [x] Normaliser les clés de jointure :
   - Extraire le numérique de `eval_number` (E_X → X)
-  - Extraire le numérique de `code_sondage` (000X → X)
-  - Renommer en colonne commune (ex: `id_employee`)
-- [ ] Vérifier la cohérence des identifiants entre les 3 fichiers
-- [ ] Traiter les valeurs aberrantes éventuelles (utiliser `.describe()` et boxplots)
-- [ ] Utiliser `.apply()` de Pandas pour les transformations de colonnes (recommandé par le sujet)
+  - Renommer `code_sondage` en `id_employee` (déjà int)
+  - Colonne commune `id_employee` dans les 3 fichiers
+- [x] Vérifier la cohérence des identifiants entre les 3 fichiers (fait en 1.1)
+- [x] Supprimer les colonnes constantes : `nombre_heures_travailless`, `ayant_enfants`, `nombre_employee_sous_responsabilite`
+- [x] Utiliser `.apply()` de Pandas pour les transformations de colonnes
 
-### 1.4 Jointure des fichiers
-- [ ] Choisir le type de jointure adapté (inner, left, outer) — justifier le choix
-- [ ] Réaliser la jointure des 3 fichiers sur l'identifiant normalisé
-- [ ] Vérifier le résultat : nombre de lignes, colonnes, valeurs manquantes après jointure
-- [ ] Supprimer les colonnes d'identifiants redondantes après jointure
+### 1.3 Jointure des fichiers
+- [x] Choisir le type de jointure adapté (inner) — justifié par la correspondance parfaite des identifiants
+- [x] Réaliser la jointure des 3 fichiers sur `id_employee`
+- [x] Vérifier le résultat : 1 470 lignes, 29 colonnes, 0 valeur manquante
 
-### 1.5 Statistiques descriptives
-- [ ] **Sur chaque fichier séparément** :
-  - `.describe()` pour les variables quantitatives
-  - `.value_counts()` pour les variables qualitatives
-- [ ] **Sur le DataFrame central** :
-  - Statistiques descriptives par groupe (démissionnaires vs non-démissionnaires)
-  - Utiliser `.groupby('a_quitte_l_entreprise').describe()` ou `.agg()`
-  - Comparer les moyennes, médianes, distributions entre les 2 groupes
-  - Taux d'attrition global : proportion de "Oui" vs "Non"
+### 1.4 Statistiques descriptives du DataFrame central
+- [x] Répartition de la variable cible : 1 233 Non (83.88%) vs 237 Oui (16.12%)
+- [x] Statistiques descriptives par groupe (démissionnaires vs non-démissionnaires)
+  - `.groupby('a_quitte_l_entreprise').describe().T`
+  - Comparaison des moyennes et médianes par groupe
 
-### 1.6 Visualisations exploratoires
-- [ ] **Distribution de la variable cible** : countplot / pie chart du taux d'attrition
-- [ ] **Variables quantitatives vs cible** :
-  - Boxplots ou violinplots : âge, revenu, ancienneté, distance, etc. par groupe
-  - Histogrammes superposés par groupe
-- [ ] **Variables qualitatives vs cible** :
-  - Barplots empilés ou groupés : département, poste, genre, statut marital, etc. par groupe
-  - Taux d'attrition par modalité (ex: taux de démission par département)
-- [ ] **Relations entre variables** :
-  - Heatmap de corrélation pour les variables quantitatives
-  - Identifier les paires fortement corrélées
-- [ ] **Satisfaction et attrition** :
-  - Comparer les scores de satisfaction (environnement, travail, équipe, équilibre pro/perso) entre les 2 groupes
-- [ ] **Heures supplémentaires et attrition** :
-  - Analyser si les heures sup sont un facteur discriminant
-- [ ] **Revenu et attrition** :
-  - Distribution des revenus par groupe
-  - Revenu moyen par département × statut de départ
+### 1.5 Visualisations exploratoires
+- [x] **Distribution de la variable cible** : countplot + pie chart
+- [x] **Variables numériques vs cible** : boxplots par groupe (Oui/Non)
+- [x] **Variables catégorielles vs cible** : taux de départ par modalité
+- [x] **Relations entre variables** : heatmap de corrélation des variables numériques
+
+### 1.6 Détection des valeurs aberrantes
+- [x] Boxplots des variables numériques (déjà réalisés en 1.5 par groupe Oui/Non)
+- [x] Identifier les outliers (méthode IQR)
+- [x] Décision argumentée pour chaque variable : conservation (valeurs cohérentes avec le contexte métier)
 
 ### 1.7 Synthèse des insights
-- [ ] Lister les insights clés identifiés lors de l'EDA
-- [ ] Formuler des hypothèses sur les causes d'attrition à tester via la modélisation
-- [ ] Identifier les variables les plus prometteuses pour le modèle
+- [x] Lister les insights clés identifiés lors de l'EDA
+- [x] Formuler des hypothèses sur les causes de départ à tester via la modélisation
+- [x] Identifier les variables les plus prometteuses pour le modèle
 
 ## Points de vigilance
 - Ne pas se précipiter vers l'analyse avant d'avoir bien compris chaque colonne
-- Bien choisir le type de graphique selon le type de variables (quanti vs quali)
+- Bien choisir le type de graphique selon le type de variables (numérique vs catégorielle)
 - Vérifier que la jointure ne perd pas de lignes de manière inattendue
 - Les notes de satisfaction sont **ordinales** (pas catégorielles) : garder l'ordre
 
